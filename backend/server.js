@@ -1,33 +1,37 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const app = express();
 
-const PORT = 5000;
-const JWT_SECRET = "trendora-secret-key";
+const PORT = process.env.PORT || 5000;
+const JWT_SECRET = process.env.JWT_SECRET || "trendora-secret-key";
 
 app.use(cors());
 app.use(express.json());
 
-let users = [];
-
-// Pre-register Admin account
-(async () => {
-  const adminHash = await bcrypt.hash("admin123", 10);
-  users.push({
+// Pre-register Admin account synchronously so it is ready on serverless cold starts
+const users = [
+  {
     id: 1,
     name: "Store Admin",
     email: "admin@trendora.com",
-    password: adminHash,
+    password: bcrypt.hashSync("admin123", 10),
     role: "admin"
-  });
-})();
+  }
+];
 
 // Test
 app.get("/", (req, res) => {
   res.json({
     message: "Trendora backend is working 🚀"
+  });
+});
+
+app.get("/api", (req, res) => {
+  res.json({
+    message: "Trendora API is working 🚀"
   });
 });
 
@@ -206,9 +210,13 @@ app.get("/api/profile", (req, res) => {
     }
 
     res.json({
-      id: user.id,
-      name: user.name,
-      email: user.email
+      success: true,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role || "customer"
+      }
     });
 
   } catch (error) {
@@ -216,6 +224,14 @@ app.get("/api/profile", (req, res) => {
       message: "Invalid or expired token"
     });
   }
+});
+
+// Logout
+app.post("/api/logout", (req, res) => {
+  res.json({
+    success: true,
+    message: "Logged out successfully"
+  });
 });
 
 // =========================
@@ -265,7 +281,7 @@ app.get("/api/admin/users", (req, res) => {
     id: u.id,
     name: u.name,
     email: u.email,
-    role: "Customer"
+    role: u.role || "customer"
   }));
   res.json({
     success: true,
@@ -295,9 +311,13 @@ app.put("/api/admin/orders/:id/status", (req, res) => {
   res.json({ success: true, message: "Status updated successfully", order });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(
-    `Trendora backend running on http://localhost:${PORT}`
-  );
-});
+// Start server locally; export app for Vercel serverless
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(
+      `Trendora backend running on http://localhost:${PORT}`
+    );
+  });
+}
+
+module.exports = app;

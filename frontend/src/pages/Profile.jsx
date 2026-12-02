@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiUrl } from "../utils/api";
 
 function Profile() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ function Profile() {
 
     const fetchProfile = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/profile", {
+        const response = await fetch(apiUrl("/api/profile"), {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -60,7 +61,7 @@ function Profile() {
 
     try {
       if (token) {
-        await fetch("http://localhost:5000/api/logout", {
+        await fetch(apiUrl("/api/logout"), {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

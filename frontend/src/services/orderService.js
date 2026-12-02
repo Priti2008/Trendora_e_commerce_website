@@ -1,13 +1,12 @@
 import axios from "axios";
-
-const API_URL = "http://localhost:5003";
+import { apiUrl } from "../utils/api";
 
 export const createOrder = async (orderData) => {
-  const response = await axios.post(API_URL, orderData);
+  const response = await axios.post(apiUrl("/api/orders"), orderData);
   return response.data;
 };
 
 export const getOrders = async () => {
-  const response = await axios.get(API_URL);
+  const response = await axios.get(apiUrl("/api/admin/orders"));
   return response.data;
 };

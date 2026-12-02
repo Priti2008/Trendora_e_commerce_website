@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { apiUrl } from "../utils/api";
 
 export default function Admin() {
   const navigate = useNavigate();
@@ -12,19 +13,12 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
 
-  // Fetch Admin Data
-  useEffect(() => {
-    if (isAdmin) {
-      fetchAdminData();
-    }
-  }, [isAdmin]);
-
   const fetchAdminData = async () => {
     try {
       setLoading(true);
       const [resOrders, resUsers] = await Promise.all([
-        fetch("http://localhost:5000/api/admin/orders"),
-        fetch("http://localhost:5000/api/admin/users")
+        fetch(apiUrl("/api/admin/orders")),
+        fetch(apiUrl("/api/admin/users"))
       ]);
 
       if (resOrders.ok) {
@@ -43,11 +37,18 @@ export default function Admin() {
     }
   };
 
+  // Fetch Admin Data
+  useEffect(() => {
+    if (isAdmin) {
+      fetchAdminData();
+    }
+  }, [isAdmin]);
+
   // Update Order Status
   const handleStatusChange = async (orderId, newStatus) => {
     try {
       setUpdatingId(orderId);
-      const res = await fetch(`http://localhost:5000/api/admin/orders/${orderId}/status`, {
+      const res = await fetch(apiUrl(`/api/admin/orders/${orderId}/status`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus })

@@ -1,6 +1,7 @@
 import axios from "axios";
+import { apiUrl } from "../utils/api";
 
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = apiUrl("/api/products");
 
 export const getProducts = async (search = "") => {
   const params = search.trim() ? { search: search.trim() } : {};

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiUrl } from "../utils/api";
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -194,7 +195,7 @@ export default function Checkout() {
       const user = JSON.parse(localStorage.getItem("user"));
       
       try {
-        await fetch("http://localhost:5000/api/orders", {
+        await fetch(apiUrl("/api/orders"), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -230,7 +230,7 @@ export default function Cart() {
             </h1>
 
             <p style={subtitle}>
-              Review your items before checkout
+              Review your item before checkout
             </p>
           </div>
 

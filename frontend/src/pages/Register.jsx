@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { apiUrl } from "../utils/api";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -36,7 +37,7 @@ export default function Register() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/api/register", {
+      const res = await fetch(apiUrl("/api/register"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -54,7 +55,7 @@ export default function Register() {
       } else {
         setError(data.message || "Registration failed.");
       }
-    } catch (error) {
+    } catch {
       setError("Unable to connect to server.");
     } finally {
       setLoading(false);

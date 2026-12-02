@@ -1,11 +1,10 @@
 import axios from "axios";
-
-const API_URL = "http://localhost:5001/api/users";
+import { apiUrl } from "../utils/api";
 
 export const registerUser = (userData) => {
-  return axios.post(`${API_URL}/register`, userData);
+  return axios.post(apiUrl("/api/register"), userData);
 };
 
 export const loginUser = (userData) => {
-  return axios.post(`${API_URL}/login`, userData);
+  return axios.post(apiUrl("/api/login"), userData);
 };
