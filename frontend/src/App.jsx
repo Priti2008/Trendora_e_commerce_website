@@ -7,6 +7,28 @@ export default function App() {
   const [wishlistCount, setWishlistCount] = useState(0);
   const [cartCount, setCartCount] = useState(0);
   const [wishlist, setWishlist] = useState([]);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    setSubscribeError("");
+
+    if (!newsletterEmail.trim()) {
+      setSubscribeError("Please enter your email address.");
+      return;
+    }
+
+    if (!newsletterEmail.includes("@") || !newsletterEmail.includes(".")) {
+      setSubscribeError("Please enter a valid email address.");
+      return;
+    }
+
+    localStorage.setItem("newsletterEmail", newsletterEmail.trim());
+    setSubscribed(true);
+    setNewsletterEmail("");
+  };
 
 const products = [
     {
@@ -791,7 +813,8 @@ const products = [
       fashion updates delivered directly to your inbox.
     </p>
 
-    <div
+    <form
+      onSubmit={handleSubscribe}
       style={{
         width: "100%",
         display: "flex",
@@ -805,6 +828,12 @@ const products = [
       <input
         type="email"
         placeholder="Enter your email"
+        value={newsletterEmail}
+        onChange={(e) => {
+          setNewsletterEmail(e.target.value);
+          setSubscribed(false);
+          setSubscribeError("");
+        }}
         style={{
           width: "100%",
           maxWidth: "360px",
@@ -821,7 +850,7 @@ const products = [
       />
 
       <button
-        type="button"
+        type="submit"
         style={{
           width: "100%",
           maxWidth: "150px",
@@ -838,7 +867,33 @@ const products = [
       >
         Subscribe
       </button>
-    </div>
+    </form>
+
+    {subscribeError && (
+      <p
+        style={{
+          marginTop: "14px",
+          color: "#DC2626",
+          fontSize: "14px",
+          fontWeight: 600,
+        }}
+      >
+        ⚠️ {subscribeError}
+      </p>
+    )}
+
+    {subscribed && (
+      <p
+        style={{
+          marginTop: "14px",
+          color: "#16A34A",
+          fontSize: "14px",
+          fontWeight: 700,
+        }}
+      >
+        ✓ Successfully subscribed to the Trendora newsletter!
+      </p>
+    )}
   </div>
 </section>
 
